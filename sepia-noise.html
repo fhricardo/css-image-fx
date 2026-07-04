@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Efeitos em Imagens com CSS</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/prism.css">
+    <script src="js/prism.js" defer></script>
 </head>
 
 <body>
@@ -32,18 +34,35 @@
             <div class="how-to">
                 <div class="animation-sepia-noise">
                     <div class="color">
+                        <p>Camada de Cor Sólida</p>
                         <img src="assets/sepia_color.png" alt="">
                     </div>
                     <div class="image">
+                        <p>Camada da Imagem</p>
                         <img src="assets/sepia_image.png" alt="">
                     </div>
                     <div class="noise">
+                        <p>Camada do Efeito (Ruído)</p>
                         <img src="assets/sepia_noise.png" alt="">
                     </div>
                 </div>
             </div>
+            <div class="about">
+                <h2>Efeito Sépia + Ruído</h2>
+                <p>Este efeito consiste em inserir uma tag <code>&lt;img&gt;</code> em um contêiner que possui a
+                    propriedade
+                    <code>background-image</code> configurada com uma imagem de ruído uniforme monocromático aplicado
+                    sobre a cor sólida cinza 50% (rgb(128,128,128)).
+                </p>
+                <p>Na tag <code>&lt;img&gt;</code> aplicamos a propriedade <code>mix-blend-mode: overlay;</code></p>
+                <p>No contêiner <code>&lt;div class="sepia-noise"&gt;</code> incluímos um pseudo-elemento
+                    <code>::after</code> criando um quadro de cor sólida que se sobrepõem à imagem e nele aplicamos a
+                    propriedade <code>mix-blend-mode: color;</code>
+                </p>
+                <p>Passe o mouse sobre a imagem das camadas para ver como elas se unem.</p>
+            </div>
             <div class="code">
-                <pre><code>.sepia-noise {
+                <pre><code class="language-css">.sepia-noise {
     width: 100%;
     background-image: url('../assets/noise.webp');
     position: relative;
@@ -65,6 +84,10 @@
         mix-blend-mode: color;
     }
 } </code></pre>
+                <pre><code class="language-html">&lt;div class="sepia-noise"&gt;
+    &lt;img src="assets/catherine-schier-4.webp" alt=""&gt;
+&lt;/div&gt;
+                </code></pre>
             </div>
         </div>
 

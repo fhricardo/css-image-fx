@@ -1,0 +1,152 @@
+code[class*=language-],
+pre[class*=language-] {
+    color: #f8f8f2;
+    background: 0 0;
+    text-shadow: 0 1px rgba(0, 0, 0, .3);
+    font-family: 'Reddit Mono', monospace;
+    font-size: .875rem;
+    text-align: left;
+    white-space: pre-wrap;
+    word-spacing: normal;
+    word-break: normal;
+    word-wrap: normal;
+    line-height: 1.25rem;
+    -moz-tab-size: 4;
+    -o-tab-size: 4;
+    tab-size: 4;
+    -webkit-hyphens: none;
+    -moz-hyphens: none;
+    -ms-hyphens: none;
+    hyphens: none
+}
+
+pre[class*=language-] {
+    padding: 2rem .5rem .5rem 2rem;
+    overflow: auto;
+    border-radius: .5rem
+}
+
+:not(pre)>code[class*=language-],
+pre[class*=language-] {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    position: relative;
+    overflow: hidden;
+
+    &:after {
+        content: "Code";
+        width: 100%;
+        height: 1.5rem;
+        background-color: #010409;
+        background-image: url('../assets/browser-btns.svg');
+        background-repeat: no-repeat;
+        border-bottom: 1px solid #30363d;
+        font-size: .875rem;
+        font-weight: 700;
+        color: #c2c9cf;
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    &:before {
+        content: "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100";
+        width: 1.5rem;
+        height: 100%;
+        position: absolute;
+        top: 1.5625rem;
+        border-right: 1px solid #30363d;
+        color: #747474;
+        font-size: .875rem;
+        line-height: 1.25rem;
+        text-align: center;
+        padding-top: .5rem;
+        overflow: hidden;
+        left: 0;
+        z-index: 20;
+    }
+}
+
+:not(pre)>code[class*=language-] {
+    padding: .1rem;
+    border-radius: 1rem;
+    white-space: normal
+}
+
+.token.cdata,
+.token.comment,
+.token.doctype,
+.token.prolog {
+    color: #8292a2
+}
+
+.token.punctuation {
+    color: #f8f8f2
+}
+
+.token.namespace {
+    opacity: .7
+}
+
+.token.constant,
+.token.deleted,
+.token.property,
+.token.symbol,
+.token.tag {
+    color: #f92672
+}
+
+.token.boolean,
+.token.number {
+    color: #ae81ff
+}
+
+.token.attr-name,
+.token.builtin,
+.token.char,
+.token.inserted,
+.token.selector,
+.token.string {
+    color: #a6e22e
+}
+
+.language-css .token.string,
+.style .token.string,
+.token.entity,
+.token.operator,
+.token.url,
+.token.variable {
+    color: #f8f8f2
+}
+
+.token.atrule,
+.token.attr-value,
+.token.class-name,
+.token.function {
+    color: #e6db74
+}
+
+.token.keyword {
+    color: #66d9ef
+}
+
+.token.important,
+.token.regex {
+    color: #fd971f
+}
+
+.token.bold,
+.token.important {
+    font-weight: 700
+}
+
+.token.italic {
+    font-style: italic
+}
+
+.token.entity {
+    cursor: help
+}

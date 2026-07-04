@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@200..900&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -70,8 +72,9 @@ header {
 
 main {
     flex: 1;
-    width: 100%;
+    width: min(1280px, 95%);
     padding: 1rem;
+    margin: auto;
 
     .cards {
         width: 100%;
@@ -145,12 +148,28 @@ main {
             aspect-ratio: 1240/1005;
             transition: 300ms ease all;
 
+            .color,
+            .image,
+            .noise {
+                p {
+                    display: block;
+                    width: fit-content;
+                    position: absolute;
+                    left: 50%;
+                    bottom: .5rem;
+                    transform: translateX(-50%);
+                    padding: 0.25rem;
+                    background-color: #f1f1f1;
+                    text-align: center;
+                }
+            }
+
             .color {
                 position: absolute;
-                top: 0;
+                top: 2%;
                 left: 0;
                 aspect-ratio: 1240/335;
-                mix-blend-mode: color;
+
                 z-index: 20;
                 transition: 300ms ease all;
             }
@@ -168,7 +187,7 @@ main {
 
             .noise {
                 position: absolute;
-                top: 100%;
+                top: 98%;
                 left: 0;
                 transform: translateY(-100%);
                 aspect-ratio: 1240/335;
@@ -182,31 +201,54 @@ main {
             }
 
             &:hover {
+                cursor: pointer;
+
                 .color {
                     top: 50%;
                     transform: translateY(-50%);
+                    mix-blend-mode: color;
                 }
 
                 .noise {
                     top: 50%;
                     transform: translateY(-50%);
                 }
+
+                p {
+                    display: none;
+                }
             }
         }
     }
 
-    .code {
-        grid-column: 2;
+    .about {
+        padding: 1rem;
+        display: flex;
+        gap: 1rem;
+        flex-direction: column;
 
-        pre {
-            background-color: #212121;
-            border-radius: .5rem;
-            padding: 1rem;
-
-            code {
-                color: #f2f2f2;
-            }
+        p {
+            font-size: 1rem;
         }
+
+        h2 {
+            font-weight: 300;
+        }
+
+        code {
+            font-size: 1rem;
+            font-family: 'Reddit Mono', monospace;
+            font-weight: 600;
+        }
+    }
+
+    .code {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+
+
     }
 }
 
