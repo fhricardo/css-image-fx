@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efeitos em Imagens com CSS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1>Efeitos em Imagens com CSS</h1>
+        </div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sepia-noise.html" class="active">Sépia + Ruído</a></li>
+                <li><a href="double-exposure.html">Dupla Exposição</a></li>
+                <li><a href="image-hover">Image Hover</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="contents">
+            <div class="sample">
+                <div class="sepia-noise">
+                    <img src="assets/catherine-schier-4.webp" alt="">
+                </div>
+            </div>
+            <div class="how-to">
+                <div class="animation-sepia-noise">
+                    <div class="color">
+                        <img src="assets/sepia_color.png" alt="">
+                    </div>
+                    <div class="image">
+                        <img src="assets/sepia_image.png" alt="">
+                    </div>
+                    <div class="noise">
+                        <img src="assets/sepia_noise.png" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="code">
+                <pre><code>.sepia-noise {
+    width: 100%;
+    background-image: url('../assets/noise.webp');
+    position: relative;
+
+    img {
+        width: 100%;
+        display: block;
+        mix-blend-mode: overlay;
+    }
+
+    &::after {
+        content: "";
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: #463524;
+        mix-blend-mode: color;
+    }
+} </code></pre>
+            </div>
+        </div>
+
+    </main>
+    <footer>
+        <p>&copy; 2026. Professor Flávio Ricardo.</p>
+    </footer>
+</body>
+
+</html>
