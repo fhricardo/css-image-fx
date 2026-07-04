@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efeitos em Imagens com CSS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/prism.css">
+    <script src="js/prism.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1>Efeitos em Imagens com CSS</h1>
+        </div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sepia-noise.html">Sépia + Ruído</a></li>
+                <li><a href="duotone.html" class="active">Duotone</a></li>
+                <li><a href="double-exposure.html">Dupla Exposição</a></li>
+                <li><a href="image-hover">Image Hover</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="contents">
+            <div class="sample">
+                <div class="duotone">
+                    <img src="assets/catherine-schier-4.webp" alt="">
+                </div>
+            </div>
+            <div class="how-to">
+                <div class="animation-duotone">
+                    <div class="color">
+                        <p>Camada de Cor Sólida</p>
+                        <img src="assets/duotone-bg.webp" alt="">
+                    </div>
+                    <div class="image">
+                        <p>Camada da Imagem</p>
+                        <img src="assets/sepia_image.png" alt="">
+                    </div>
+                    <div class="bg-color">
+                        <p>Camada do Cor de Fundo</p>
+                        <img src="assets/duotone-color.webp" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="about">
+                <h2>Efeito Duotone (Dupla Tonalidade)</h2>
+                <p>Este efeito consiste em inserir uma tag <code>&lt;img&gt;</code> em um contêiner que possui a
+                    propriedade
+                    <code>background-color</code> configurada com a cor desejada para os destaques/luzes da imagem
+                    (neste exemplo, ciano
+                    <code>#00ffcc</code>).
+                </p>
+                <p>Na tag <code>&lt;img&gt;</code>, primeiro removemos suas cores originais aplicando o filtro
+                    <code>filter: grayscale(1);</code> e, em seguida, aplicamos a propriedade
+                    <code>mix-blend-mode: multiply;</code>
+                    para misturar seus tons escuros com o fundo colorido.
+                </p>
+                <p>No contêiner <code>&lt;div class="duotone"&gt;</code>, incluímos um pseudo-elemento
+                    <code>::after</code> criando um
+                    quadro com a cor sólida desejada para as sombras (neste exemplo, roxo <code>#3d0472</code>) e nele
+                    aplicamos a
+                    propriedade <code>mix-blend-mode: screen;</code>, fazendo com que esta cor atue iluminando e
+                    tingindo as áreas
+                    escuras resultantes da primeira mistura.
+                </p>
+
+                <p>Passe o mouse sobre a imagem das camadas para ver como elas se unem.</p>
+            </div>
+            <div class="code">
+                <pre><code class="language-css">.duotone {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    /* Cor de Fundo */
+    background-color: #00ffcc;
+    isolation: isolate;
+
+    img {
+        display: block;
+        width: 100%;
+        filter: grayscale(1);
+        mix-blend-mode: multiply;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        /* Cor das Sombras */
+        background-color: #2c0a4d;
+        mix-blend-mode: screen;
+        pointer-events: none;
+    }
+}</code></pre>
+                <pre><code class="language-html">&lt;div class="duotone"&gt;
+    &lt;img src="assets/catherine-schier-4.webp" alt=""&gt;
+&lt;/div&gt;
+                </code></pre>
+            </div>
+        </div>
+
+    </main>
+    <footer>
+        <p>&copy; 2026. Professor Flávio Ricardo.</p>
+    </footer>
+</body>
+
+</html>
