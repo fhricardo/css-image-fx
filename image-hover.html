@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efeitos em Imagens com CSS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/prism.css">
+    <script src="js/prism.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1>Efeitos em Imagens com CSS</h1>
+        </div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sepia-noise.html">Sépia + Ruído</a></li>
+                <li><a href="duotone.html">Duotone</a></li>
+                <li><a href="double-exposure.html">Dupla Exposição</a></li>
+                <li><a href="image-hover.html" class="active">Image Hover</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="contents">
+            <div class="sample">
+                <div class="img-hover">
+                    <img src="assets/catherine-schier.webp" alt="">
+                </div>
+            </div>
+
+            <div class="about">
+                <h2>Efeito Hover Interativo com Filtros</h2>
+                <p>Este efeito consiste em aplicar uma alteração visual dinâmica em uma tag <code>&lt;img&gt;</code>
+                    quando o usuário
+                    passa o cursor do mouse sobre ela, utilizando a pseudo-classe <code>:hover</code> dentro de um
+                    contêiner com a
+                    classe <code>.img-hover</code>.</p>
+                <p>Na tag <code>&lt;img&gt;</code>, configuramos uma transição suave através da propriedade
+                    <code>transition: 300ms ease all;</code>.
+                </p>
+                <p>Ao ativar o estado <code>&:hover</code> direto na imagem, alteramos o ponteiro do mouse para o
+                    formato de clique com
+                    <code>cursor: pointer;</code> e aplicamos a propriedade <code>filter: saturate(0);</code>, que
+                    remove completamente
+                    a saturação da foto, transformando-a temporariamente em preto e branco.
+                </p>
+                <p>O filtro <code>saturate()</code> é apenas uma das muitas
+                    possibilidades. Na
+                    propriedade <code>filter</code>, podemos explorar diversos outros efeitos criativos no hover, tais
+                    como:</p>
+                <ul>
+                    <li><code>blur(5px)</code>: Aplica um efeito de desfoque ou embaçamento na imagem.</li>
+                    <li><code>brightness(1.5)</code>: Altera a luminosidade, deixando a foto mais clara ou mais escura.
+                    </li>
+                    <li><code>contrast(2)</code>: Ajusta a diferença entre as áreas claras e escuras, aumentando o
+                        contraste.</li>
+                    <li><code>sepia(1)</code>: Aplica um tom nostálgico e envelhecido de sépia sobre a foto.</li>
+                    <li><code>hue-rotate(90deg)</code>: Rotaciona a matriz de cores, alterando completamente a paleta
+                        cromática da
+                        imagem.</li>
+                </ul>
+                <p>Passe o mouse sobre a imagem para ver a transição de cores acontecer em tempo real.</p>
+            </div>
+            <div class="code">
+                <pre><code class="language-css">.img-hover {
+    img {
+        width: 100%;
+        display: block;
+        transition: 300ms ease all;
+    
+        &:hover {
+            cursor: pointer;
+            filter: saturate(0);
+        }
+    }
+}</code></pre>
+                <pre><code class="language-html">&lt;div class="img-hover"&gt;
+    &lt;img src="assets/catherine-schier.webp" alt=""&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+
+    </main>
+    <footer>
+        <p>&copy; 2026. Professor Flávio Ricardo.</p>
+    </footer>
+</body>
+
+</html>
